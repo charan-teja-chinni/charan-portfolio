@@ -49,3 +49,98 @@ if ('IntersectionObserver' in window) {
 }
 
 document.querySelector('#year').textContent = new Date().getFullYear();
+
+
+// Ambient particle field, scroll progress and gentle pointer lighting.
+(() => {
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const header = document.querySelector('.site-header');
+  const progress = document.createElement('div');
+  progress.className = 'scroll-progress';
+  progress.setAttribute('aria-hidden', 'true');
+  document.body.append(progress);
+
+  let scrollTicking = false;
+  const updateScrollEffects = () => {
+    const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${maxScroll > 0 ? window.scrollY / maxScroll : 0})`;
+    header?.classList.toggle('scrolled', window.scrollY > 24);
+    scrollTicking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      window.requestAnimationFrame(updateScrollEffects);
+      scrollTicking = true;
+    }
+  }, { passive: true });
+  updateScrollEffects();
+
+  if (!reduceMotion && window.matchMedia('(pointer:fine)').matches) {
+    window.addEventListener('pointermove', event => {
+      document.body.style.setProperty('--pointer-x', `${event.clientX}px`);
+      document.body.style.setProperty('--pointer-y', `${event.clientY}px`);
+    }, { passive: true });
+  }
+
+  if (reduceMotion) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'motion-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.prepend(canvas);
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+
+  let width = 0, height = 0, particles = [], frame = 0;
+  const spacing = window.innerWidth < 700 ? 115 : 145;
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.floor(width * dpr);
+    canvas.height = Math.floor(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.min(68, Math.max(24, Math.floor((width * height) / 23000)));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * width, y: Math.random() * height,
+      vx: (Math.random() - .5) * .22, vy: (Math.random() - .5) * .22,
+      radius: Math.random() * 1.4 + .5
+    }));
+  };
+  const draw = () => {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      if (p.x < -10 || p.x > width + 10) p.vx *= -1;
+      if (p.y < -10 || p.y > height + 10) p.vy *= -1;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(119,190,255,.62)';
+      ctx.fill();
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j], dx = p.x - q.x, dy = p.y - q.y;
+        const distance = Math.hypot(dx, dy);
+        if (distance < spacing) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(91,163,255,${(1 - distance / spacing) * .13})`;
+          ctx.lineWidth = .7;
+          ctx.stroke();
+        }
+      }
+    }
+    frame = window.requestAnimationFrame(draw);
+  };
+  resize();
+  draw();
+  window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) window.cancelAnimationFrame(frame);
+    else if (!frame) draw();
+  });
+})();
+
+// Small stagger between elements entering the viewport.
+document.querySelectorAll('.skill-grid .reveal, .education-grid .reveal, .contact-grid .reveal').forEach((item, index) => {
+  item.style.setProperty('--reveal-delay', `${(index % 4) * 90}ms`);
+});
