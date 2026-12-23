@@ -164,7 +164,7 @@ document.querySelectorAll('.skill-grid .reveal, .education-grid .reveal, .contac
   let width = 0, height = 0, dpr = 1, frame = 0;
   let hue = 190;
   const points = [];
-  const maxPoints = 34;
+  const maxPoints = 52;
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -185,7 +185,7 @@ document.querySelectorAll('.skill-grid .reveal, .education-grid .reveal, .contac
     ctx.clearRect(0, 0, width, height);
     for (let i = points.length - 1; i >= 0; i--) {
       const p = points[i];
-      p.life -= 0.022;
+      p.life -= 0.012;
       if (p.life <= 0) points.splice(i, 1);
     }
 
@@ -196,18 +196,18 @@ document.querySelectorAll('.skill-grid .reveal, .education-grid .reveal, .contac
       ctx.beginPath();
       ctx.moveTo(a.x, a.y);
       ctx.lineTo(b.x, b.y);
-      ctx.lineWidth = 2 + life * 8;
+      ctx.lineWidth = 4 + life * 13;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
-      ctx.strokeStyle = `hsla(${b.hue}, 100%, 68%, ${life * 0.42})`;
+      ctx.strokeStyle = `hsla(${b.hue}, 100%, 68%, ${life * 0.78})`;
       ctx.shadowBlur = 18;
-      ctx.shadowColor = `hsla(${b.hue}, 100%, 65%, ${life * 0.9})`;
+      ctx.shadowColor = `hsla(${b.hue}, 100%, 65%, ${life * 1.2})`;
       ctx.stroke();
     }
 
     const tip = points[points.length - 1];
     if (tip) {
-      const glow = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 34);
+      const glow = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 48);
       glow.addColorStop(0, `hsla(${tip.hue}, 100%, 72%, .24)`);
       glow.addColorStop(1, `hsla(${tip.hue}, 100%, 60%, 0)`);
       ctx.fillStyle = glow;
