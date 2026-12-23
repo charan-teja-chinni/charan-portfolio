@@ -146,3 +146,91 @@ document.querySelector('#year').textContent = new Date().getFullYear();
 document.querySelectorAll('.skill-grid .reveal, .education-grid .reveal, .contact-grid .reveal').forEach((item, index) => {
   item.style.setProperty('--reveal-delay', `${(index % 4) * 90}ms`);
 });
+
+
+// Smooth multi-colour cursor trail. It only runs on fine-pointer devices.
+(() => {
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer = window.matchMedia('(pointer: fine)').matches;
+  if (reduced || !finePointer) return;
+
+  const canvas = document.createElement('canvas');
+  canvas.className = 'cursor-trail-canvas';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(canvas);
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) { canvas.remove(); return; }
+
+  let width = 0, height = 0, dpr = 1, frame = 0;
+  let hue = 190;
+  const points = [];
+  const maxPoints = 34;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  function addPoint(x, y) {
+    points.push({ x, y, life: 1, hue });
+    if (points.length > maxPoints) points.shift();
+    hue = (hue + 8) % 360;
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, width, height);
+    for (let i = points.length - 1; i >= 0; i--) {
+      const p = points[i];
+      p.life -= 0.022;
+      if (p.life <= 0) points.splice(i, 1);
+    }
+
+    for (let i = 1; i < points.length; i++) {
+      const a = points[i - 1], b = points[i];
+      const life = Math.min(a.life, b.life);
+      if (life <= 0) continue;
+      ctx.beginPath();
+      ctx.moveTo(a.x, a.y);
+      ctx.lineTo(b.x, b.y);
+      ctx.lineWidth = 2 + life * 8;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = `hsla(${b.hue}, 100%, 68%, ${life * 0.42})`;
+      ctx.shadowBlur = 18;
+      ctx.shadowColor = `hsla(${b.hue}, 100%, 65%, ${life * 0.9})`;
+      ctx.stroke();
+    }
+
+    const tip = points[points.length - 1];
+    if (tip) {
+      const glow = ctx.createRadialGradient(tip.x, tip.y, 0, tip.x, tip.y, 34);
+      glow.addColorStop(0, `hsla(${tip.hue}, 100%, 72%, .24)`);
+      glow.addColorStop(1, `hsla(${tip.hue}, 100%, 60%, 0)`);
+      ctx.fillStyle = glow;
+      ctx.beginPath();
+      ctx.arc(tip.x, tip.y, 34, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.shadowBlur = 0;
+    frame = window.requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('pointermove', event => {
+    addPoint(event.clientX, event.clientY);
+    if (!frame) draw();
+  }, { passive: true });
+  window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      if (frame) window.cancelAnimationFrame(frame);
+      frame = 0;
+      points.length = 0;
+      ctx.clearRect(0, 0, width, height);
+    } else if (points.length && !frame) draw();
+  });
+  resize();
+})();
