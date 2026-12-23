@@ -36,3 +36,12 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 .js .reveal.visible{transition-delay:var(--reveal-delay,0ms)}
 @media(max-width:760px){.motion-canvas{opacity:.34}.portrait{animation-duration:9s}.tag-top,.tag-bottom{animation:none}}
 @media(prefers-reduced-motion:reduce){.ambient,.portrait,.ring-one,.ring-two,.float-tag,.button-primary{animation:none!important}.motion-canvas{display:none}.js .reveal{opacity:1;transform:none}}
+
+
+/* Colour-flow cursor trail and live-page layering */
+.motion-canvas{z-index:0}
+main,.site-footer{position:relative;z-index:1}
+.cursor-trail-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:19;pointer-events:none;opacity:.95}
+.site-header{z-index:20}
+@media(pointer:coarse),(max-width:760px){.cursor-trail-canvas{display:none}}
+@media(prefers-reduced-motion:reduce){.cursor-trail-canvas{display:none!important}}
