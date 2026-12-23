@@ -135,8 +135,10 @@ document.querySelector('#year').textContent = new Date().getFullYear();
   draw();
   window.addEventListener('resize', resize, { passive: true });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) window.cancelAnimationFrame(frame);
-    else if (!frame) draw();
+    if (document.hidden) {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+    } else if (!frame) draw();
   });
 })();
 
