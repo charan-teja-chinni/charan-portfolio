@@ -1,23 +1,43 @@
 # Professional Portfolio
 
-A second, standalone portfolio for Chinni Charan Teja, designed as an editorial-style professional profile. It is intentionally contained in `professional/`; the existing root portfolio remains independent.
+A standalone, responsive portfolio for Chinni Charan Teja. This site lives entirely in `professional/`; the root portfolio is separate and is not changed by this project.
 
 ## Preview
 
-Open `index.html` in a browser, or visit the GitHub Pages URL after the repository's Pages deployment has published the commit:
+https://charan-teja-chinni.github.io/charan-portfolio/professional/
 
-<https://charan-teja-chinni.github.io/charan-portfolio/professional/>
+## Project structure
 
-## Files
+| File | Purpose |
+| --- | --- |
+| `index.html` | Page content, sections, links and semantic structure |
+| `style.css` | Theme, layout, responsive styles and animations |
+| `script.js` | Theme toggle, mobile menu, scroll effects and small interactions |
 
-- `index.html` — semantic page structure and portfolio content
-- `style.css` — responsive layout, typography, and visual styles
-- `script.js` — accessible mobile navigation and current-year footer
+## Run locally
 
-## Customization
+Open `index.html` in a browser. There is no build step, package manager or JavaScript dependency to install.
 
-Edit the HTML to update profile details and links. Update the CSS variables near the top of `style.css` to adjust the palette and typography. The site uses plain HTML, CSS, and JavaScript with no build step or external JavaScript dependencies.
+## Customize
+
+- Edit text and links in `index.html`.
+- Change colors and typography variables at the top of `style.css`.
+- Adjust interactions in `script.js`.
+- Keep asset paths relative so the site works from this subdirectory.
+
+## Features
+
+- Responsive single-page layout.
+- Dark and light themes; the choice is saved in the browser.
+- Scroll progress and active navigation.
+- Scroll reveal, orbit illustration and subtle hover motion.
+- Custom cursor on desktop; native pointer behavior on touch devices.
+- Reduced-motion support and keyboard focus styles.
 
 ## Deployment
 
-The site uses relative asset paths and can be served from the `professional/` subdirectory by GitHub Pages. Google Fonts are loaded from Google Fonts; system sans-serif fallbacks are provided.
+GitHub Pages serves this folder from the repository's existing Pages deployment. No workflow or root-level configuration is required for this subdirectory.
+
+## Maintenance notes
+
+Keep this folder limited to the three site files and this README unless a real asset or feature needs its own file. Do not add generated build folders, dependency folders, duplicate stylesheets, or unused libraries.
