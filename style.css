@@ -41,7 +41,12 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 /* Colour-flow cursor trail and live-page layering */
 .motion-canvas{z-index:0}
 main,.site-footer{position:relative;z-index:1}
-.cursor-trail-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:19;pointer-events:none;opacity:.95}
+.cursor-trail-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:9998;pointer-events:none;opacity:1;mix-blend-mode:screen}
 .site-header{z-index:20}
 @media(pointer:coarse),(max-width:760px){.cursor-trail-canvas{display:none}}
 @media(prefers-reduced-motion:reduce){.cursor-trail-canvas{display:none!important}}
+
+/* Make the animated atmosphere more visible without obscuring content */
+.motion-canvas{opacity:.78}
+body{background-image:radial-gradient(ellipse at 12% 18%,rgba(35,123,255,.17),transparent 36%),radial-gradient(ellipse at 88% 42%,rgba(142,72,255,.16),transparent 38%),radial-gradient(ellipse at 48% 95%,rgba(28,205,220,.11),transparent 34%)}
+@media(max-width:760px){.motion-canvas{opacity:.48}}
