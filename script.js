@@ -76,10 +76,40 @@ document.querySelector('#year').textContent = new Date().getFullYear();
   updateScrollEffects();
 
   if (!reduceMotion && window.matchMedia('(pointer:fine)').matches) {
+    const aura = document.createElement('div');
+    aura.className = 'cursor-aura';
+    aura.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(aura);
+
+    let targetX = window.innerWidth / 2;
+    let targetY = window.innerHeight / 2;
+    let currentX = targetX;
+    let currentY = targetY;
+    let hue = 190;
+    let auraFrame = 0;
+
+    const moveAura = () => {
+      currentX += (targetX - currentX) * 0.14;
+      currentY += (targetY - currentY) * 0.14;
+      aura.style.setProperty('--cursor-x', `${currentX}px`);
+      aura.style.setProperty('--cursor-y', `${currentY}px`);
+      aura.style.setProperty('--cursor-hue', hue);
+      if (Math.abs(targetX - currentX) > 0.35 || Math.abs(targetY - currentY) > 0.35) {
+        auraFrame = window.requestAnimationFrame(moveAura);
+      } else {
+        auraFrame = 0;
+      }
+    };
+
     window.addEventListener('pointermove', event => {
-      document.body.style.setProperty('--pointer-x', `${event.clientX}px`);
-      document.body.style.setProperty('--pointer-y', `${event.clientY}px`);
+      targetX = event.clientX;
+      targetY = event.clientY;
+      hue = (hue + 13) % 360;
+      root.classList.add('cursor-active');
+      if (!auraFrame) auraFrame = window.requestAnimationFrame(moveAura);
     }, { passive: true });
+    window.addEventListener('pointerleave', () => root.classList.remove('cursor-active'));
+    window.addEventListener('pointerenter', () => root.classList.add('cursor-active'));
   }
 
   if (reduceMotion) return;
