@@ -50,3 +50,11 @@ main,.site-footer{position:relative;z-index:1}
 .motion-canvas{opacity:.78}
 body{background-image:radial-gradient(ellipse at 12% 18%,rgba(35,123,255,.17),transparent 36%),radial-gradient(ellipse at 88% 42%,rgba(142,72,255,.16),transparent 38%),radial-gradient(ellipse at 48% 95%,rgba(28,205,220,.11),transparent 34%)}
 @media(max-width:760px){.motion-canvas{opacity:.48}}
+
+
+/* Dark cursor-following neon atmosphere */
+.cursor-aura{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;mix-blend-mode:screen;filter:blur(10px);background:radial-gradient(ellipse 390px 340px at var(--cursor-x,50%) var(--cursor-y,40%),hsla(var(--cursor-hue,190),100%,60%,.25),transparent 72%),radial-gradient(ellipse 230px 210px at var(--cursor-x,50%) var(--cursor-y,40%),hsla(calc(var(--cursor-hue,190) + 75),100%,60%,.13),transparent 76%);transition:opacity .45s ease}
+html.cursor-active .cursor-aura{opacity:1}
+html[data-theme="dark"] body{background-color:#050711}
+@media(max-width:760px){.cursor-aura{display:none}}
+@media(prefers-reduced-motion:reduce){.cursor-aura{display:none!important}}
