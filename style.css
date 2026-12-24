@@ -41,9 +41,9 @@ body:after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opac
 /* Colour-flow cursor trail and live-page layering */
 .motion-canvas{z-index:0}
 main,.site-footer{position:relative;z-index:1}
-.cursor-trail-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:9998;pointer-events:none;opacity:1;mix-blend-mode:screen}
+.cursor-trail-canvas{display:none!important}
 .site-header{z-index:20}
-@media(pointer:coarse),(max-width:760px){.cursor-trail-canvas{display:none}}
+@media(pointer:coarse),(max-width:760px){.cursor-trail-canvas{display:none!important}}
 @media(prefers-reduced-motion:reduce){.cursor-trail-canvas{display:none!important}}
 
 /* Make the animated atmosphere more visible without obscuring content */
@@ -53,8 +53,16 @@ body{background-image:radial-gradient(ellipse at 12% 18%,rgba(35,123,255,.17),tr
 
 
 /* Dark cursor-following neon atmosphere */
-.cursor-aura{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;mix-blend-mode:screen;filter:blur(10px);background:radial-gradient(ellipse 390px 340px at var(--cursor-x,50%) var(--cursor-y,40%),hsla(var(--cursor-hue,190),100%,60%,.25),transparent 72%),radial-gradient(ellipse 230px 210px at var(--cursor-x,50%) var(--cursor-y,40%),hsla(calc(var(--cursor-hue,190) + 75),100%,60%,.13),transparent 76%);transition:opacity .45s ease}
-html.cursor-active .cursor-aura{opacity:1}
+.cursor-aura{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;mix-blend-mode:screen;filter:blur(26px);background:radial-gradient(ellipse 460px 390px at var(--cursor-x,50%) var(--cursor-y,40%),hsla(var(--cursor-hue,190),100%,60%,.19),transparent 72%),radial-gradient(ellipse 290px 250px at var(--cursor-x,50%) var(--cursor-y,40%),hsla(calc(var(--cursor-hue,190) + 75),100%,60%,.10),transparent 78%);transition:opacity .55s ease}
+html.cursor-active .cursor-aura{opacity:.9}
 html[data-theme="dark"] body{background-color:#050711}
-@media(max-width:760px){.cursor-aura{display:none}}
-@media(prefers-reduced-motion:reduce){.cursor-aura{display:none!important}}
+@media(max-width:760px){.cursor-aura{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;mix-blend-mode:screen;filter:blur(26px);background:radial-gradient(ellipse 460px 390px at var(--cursor-x,50%) var(--cursor-y,40%),hsla(var(--cursor-hue,190),100%,60%,.19),transparent 72%),radial-gradient(ellipse 290px 250px at var(--cursor-x,50%) var(--cursor-y,40%),hsla(calc(var(--cursor-hue,190) + 75),100%,60%,.10),transparent 78%);transition:opacity .55s ease}}
+@media(prefers-reduced-motion:reduce){.cursor-aura{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:0;mix-blend-mode:screen;filter:blur(26px);background:radial-gradient(ellipse 460px 390px at var(--cursor-x,50%) var(--cursor-y,40%),hsla(var(--cursor-hue,190),100%,60%,.19),transparent 72%),radial-gradient(ellipse 290px 250px at var(--cursor-x,50%) var(--cursor-y,40%),hsla(calc(var(--cursor-hue,190) + 75),100%,60%,.10),transparent 78%);transition:opacity .55s ease}}
+
+
+/* Keep all pointer lighting strictly behind the interface */
+.cursor-aura{z-index:0!important;isolation:isolate}
+.cursor-trail-canvas{display:none!important}
+main,.site-footer{position:relative;z-index:1}
+.site-header{position:fixed;z-index:20}
+.skill-card,.education-card,.contact-card,.float-tag,.resume-panel,.credly-panel{backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
